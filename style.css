@@ -63,7 +63,6 @@ body::before {
     z-index: 1;
 }
 
-.hero-bg-video,
 .hero-bg-image {
     width: 100%;
     height: 100%;
@@ -75,8 +74,60 @@ body::before {
     transform: translate(-50%, -50%);
 }
 
-.hero-video-overlay {
+/* Video styles preserved for later video replacement */
+.hero-bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* Desktop video: show on wide screens */
+.hero-bg-video--desktop {
+    display: block;
+}
+
+/* Mobile video: hidden on desktop, shown on mobile */
+.hero-bg-video--mobile {
     display: none;
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+    .hero-bg-video--desktop {
+        display: none;
+    }
+    .hero-bg-video--mobile {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-bg-video--desktop {
+        display: none;
+    }
+    .hero-bg-video--mobile {
+        display: block;
+        object-position: center center;
+    }
+}
+
+.hero-video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.30) 45%,
+        rgba(0, 0, 0, 0.15) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
 }
 
 .hero-image-overlay {
